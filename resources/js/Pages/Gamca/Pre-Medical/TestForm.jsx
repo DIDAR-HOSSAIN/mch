@@ -4,20 +4,20 @@ import logo from "../../../assets/images/Logo/mch-logo.png";
 export default function MedicalExaminationForm({ receipt }) {
 
 
-    const cell = "border border-black px-3 py-2 text-sm align-middle font-bold";
-    const val = "border border-black px-3 py-6 text-sm w-56 text-center align-middle";
+    const cell = "border border-black text-sm align-middle font-bold";
+    const val = "border border-black text-sm w-56 text-center align-middle";
 
     return (
-        <div className="min-h-screen bg-gray-100 p-4">
-            <div className="a4-page w-[210mm] mx-auto bg-white p-4">
-                <div className="flex justify-between items-center mb-2">
+        <div className="min-h-screen">
+            <div className="a4-page w-[210mm] mx-auto bg-white">
+                <div className="flex justify-between items-center">
                     <img src={logo} alt="Logo" className="w-10 h-10 object-contain" />
                     {/* Header */}
-                    <div className="text-center pb-2 mb-4">
+                    <div className="text-center">
                         <h1 className="font-bold text-xl uppercase">Medical Centre</h1>
                         <p>953, O.R. Nizam Road, Panchlaish, Chattogram-400</p>
                         <p>Mobile: +88018883077569 | GCC Code: 05/02/23</p>
-                        <h2 className="font-bold underline mt-1 text-base">
+                        <h2 className="font-bold underline my-2 text-base">
                             MEDICAL EXAMINATION REPORT
                         </h2>
                     </div>
@@ -25,18 +25,18 @@ export default function MedicalExaminationForm({ receipt }) {
                 </div>
 
                 {/* Patient Info */}
-                <div className="grid grid-cols-2 gap-6 mb-4">
+                <div className="grid grid-cols-2 gap-6 mb-2">
                     <div>
                         <p>Reg No: {receipt.pre_medical_id} </p>
                         <p>Name: {receipt.first_name} {receipt.last_name}</p>
                         <p>Passport No: {receipt.passport_no}</p>
                         <p>Profession: {receipt.profession}</p>
-                        <p>Country: {receipt.country_name}</p>
                     </div>
                     <div>
                         <p>Date: {receipt.entry_date}</p>
                         <p>Age: _______ Sex: {receipt.sex}</p>
                         <p>Date of Birth: {receipt.date_of_birth}</p>
+                        <p>Country: {receipt.country_name}</p>
                     </div>
                 </div>
 
@@ -46,6 +46,25 @@ export default function MedicalExaminationForm({ receipt }) {
                 </h4>
                 <table className="w-full mb-3 border border-black">
                     <tbody className="[&>tr>td]:py-2 [&>tr>td]:px-2">
+                        <tr>
+                            <td className={cell}>Height</td>
+                            <td className={val}></td>
+                            <td className={cell}>Weight</td>
+                            <td className={val}></td>
+                            <td className={cell}>M.Status</td>
+                            <td className={`${val} text-left`}>
+                                <div className="flex items-center justify-around gap-2">
+                                    <label className="flex items-center gap-2">
+                                        <input type="checkbox" className="w-4 h-4" />
+                                        <span>Married</span>
+                                    </label>
+                                    <label className="flex items-center gap-2">
+                                        <input type="checkbox" className="w-4 h-4" />
+                                        <span>Unmarried</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
                         <tr>
                             <td className={cell}>BP</td>
                             <td className={val}></td>
@@ -666,6 +685,23 @@ export default function MedicalExaminationForm({ receipt }) {
 
                             </td>
                         </tr>
+
+                        <tr>
+                            <td className={cell}>SGPT
+                            </td>
+                            <td className={`${val} text-left`}>
+
+                            </td>
+
+                            <td className={cell}>SGOT</td>
+                            <td className={`${val} text-left`}>
+                            </td>
+                            <td className={cell}>S.Bilirubin</td>
+                            <td className={`${val} text-left`}>
+
+                            </td>
+                        </tr>
+
                     </tbody>
                 </table>
 
@@ -877,17 +913,43 @@ export default function MedicalExaminationForm({ receipt }) {
                     </tbody>
                 </table>
 
+                <table className="w-full border border-gray-400">
+                    <thead>
+                        <tr className="bg-gray-100">
+                            <th className="border p-2 w-1/2">Medical Officer Comments</th>
+                            <th className="border p-2 w-1/2">Clinical Pathologist</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td className="border p-4 h-48"></td>
+                            <td className="border p-4 h-48"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+
                 {/* Signature */}
-                <div className="flex justify-between mt-10 text-sm">
-                    <div>
-                        <p>Examined By: ____________________________</p>
-                        <p>Designation: ____________________________</p>
-                    </div>
-                    <div className="text-right">
-                        <p>Doctor’s Signature & Seal</p>
-                        <div className="border-t border-black w-48 mt-8 mx-auto"></div>
-                    </div>
-                </div>
+                <table style={{ width: "100%", textAlign: "center" }}>
+                    <tbody>
+                        <tr>
+                            <td style={{ width: "33%", paddingTop: "40px" }}>
+                                ____________________ <br />
+                                Lab Incharge
+                            </td>
+                            <td style={{ width: "33%", paddingTop: "40px" }}>
+                                ____________________ <br />
+                                Pathologist
+                            </td>
+                            <td style={{ width: "33%", paddingTop: "40px" }}>
+                                ____________________ <br />
+                                Medical Officer
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
             </div>
 
             {/* Print CSS */}
@@ -895,7 +957,7 @@ export default function MedicalExaminationForm({ receipt }) {
         @media print {
           @page {
             size: A4;
-            margin: 10mm 12mm;
+            margin: 10mm 20mm;
           }
 
           body {

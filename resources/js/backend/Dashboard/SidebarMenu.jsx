@@ -59,26 +59,34 @@ const SidebarMenu = () => {
 
                     {dropdownState.gamcaPreMedical && (
                         <div className="pl-4 flex flex-col gap-1">
+                            {hasAnyRole(auth.user, [
+                                "super-admin",
+                                "admin",
+                                "sub-admin",
+                            ]) && (
+                                    <>
+                                        <Link href="/pre-medical/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Registration
+                                        </Link>
 
-                            <Link href="/pre-medical/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Registration
-                            </Link>
+                                        <Link href="/pre-medical" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Manage Pre-Medical
+                                        </Link>
 
-                            <Link href="/pre-medical" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Manage Pre-Medical
-                            </Link>
+                                        <Link href="/pre-medical/summary/report" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Date Wise Summary
+                                        </Link>
 
-                            <Link href="/pre-medical/summary/report" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Date Wise Summary
-                            </Link>
 
-                            <Link href="/pre-medical/summary/details" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Summary Details
-                            </Link>
+                                        <Link href="/pre-medical/summary/details" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Summary Details
+                                        </Link>
 
-                            <Link href="/pre-medical/dues/details" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Dues Details
-                            </Link>
+                                        <Link href="/pre-medical/dues/details" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Dues Details
+                                        </Link>
+                                    </>
+                                )}
 
                         </div>
                     )}
@@ -95,12 +103,21 @@ const SidebarMenu = () => {
 
                     {dropdownState.gamcaSample && (
                         <div className="pl-4 flex flex-col gap-1">
-                            <Link href="/premedical-sample/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Collect Sample
-                            </Link>
-                            <Link href="/premedical-sample" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Manage Sample
-                            </Link>
+                            {hasAnyRole(auth.user, [
+                                "super-admin",
+                                "admin",
+                                "sub-admin",
+                                "user",
+                            ]) && (
+                                    <>
+                                        <Link href="/premedical-sample/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Collect Sample
+                                        </Link>
+                                        <Link href="/premedical-sample" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Manage Sample
+                                        </Link>
+                                    </>
+                                )}
                         </div>
                     )}
 
@@ -116,12 +133,20 @@ const SidebarMenu = () => {
 
                     {dropdownState.gamcaRepeat && (
                         <div className="pl-4 flex flex-col gap-1">
-                            <Link href="/repeat-test/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Add Repeat Test
-                            </Link>
-                            <Link href="/repeat-test" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
-                                Manage Repeat Test
-                            </Link>
+                            {hasAnyRole(auth.user, [
+                                "super-admin",
+                                "admin",
+                                "sub-admin",
+                            ]) && (
+                                    <>
+                                        <Link href="/repeat-test/create" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Add Repeat Test
+                                        </Link>
+                                        <Link href="/repeat-test" className="hover:bg-yellow-200 btn btn-blue rounded text-sm">
+                                            Manage Repeat Test
+                                        </Link>
+                                    </>
+                                )}
                         </div>
                     )}
 
@@ -146,13 +171,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/pcr/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Registration
-                        </Link>
-                    )}
+                            <Link
+                                href="/pcr/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Registration
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -161,27 +186,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/pcr"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Pcr
-                        </Link>
-                    )}
-
-                      {hasAnyRole(auth.user, [
-                        "super-admin",
-                        "admin",
-                        "sub-admin",
-                        "user",
-                    ]) && (
-                        <Link
-                            href="/pcr/summary/report"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/pcr"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Pcr
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -189,13 +200,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/pcr/summary/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/pcr/summary/report"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -203,13 +214,27 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/pcr/dues/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Dues Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/pcr/summary/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary Details
+                            </Link>
+                        )}
+
+                    {hasAnyRole(auth.user, [
+                        "super-admin",
+                        "admin",
+                        "sub-admin",
+                        "user",
+                    ]) && (
+                            <Link
+                                href="/pcr/dues/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Dues Details
+                            </Link>
+                        )}
 
                 </div>
             )}
@@ -232,13 +257,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/antigen/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Registration
-                        </Link>
-                    )}
+                            <Link
+                                href="/antigen/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Registration
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -247,13 +272,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/antigen"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Antigen
-                        </Link>
-                    )}
+                            <Link
+                                href="/antigen"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Antigen
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -261,13 +286,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/antigen/summary/report"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/antigen/summary/report"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -275,13 +300,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/antigen/summary/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/antigen/summary/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary Details
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -289,13 +314,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/antigen/dues/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Dues Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/antigen/dues/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Dues Details
+                            </Link>
+                        )}
 
                 </div>
             )}
@@ -316,13 +341,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/dope/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Registration
-                        </Link>
-                    )}
+                            <Link
+                                href="/dope/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Registration
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -331,13 +356,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/dope"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Dope
-                        </Link>
-                    )}
+                            <Link
+                                href="/dope"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Dope
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -345,13 +370,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/dope-summary"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/dope-summary"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -359,13 +384,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/summary-details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/summary-details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary Details
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -373,13 +398,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/dues-details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Dues Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/dues-details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Dues Details
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -402,13 +427,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/moleculars/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Registration
-                        </Link>
-                    )}
+                            <Link
+                                href="/moleculars/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Registration
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -417,13 +442,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/moleculars"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Molecular
-                        </Link>
-                    )}
+                            <Link
+                                href="/moleculars"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Molecular
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -431,13 +456,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/molecular/summary"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/molecular/summary"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -445,13 +470,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/molecular/summary/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/molecular/summary/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary Details
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -459,13 +484,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/molecular/dues/details"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Dues Details
-                        </Link>
-                    )}
+                            <Link
+                                href="/molecular/dues/details"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Dues Details
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -490,13 +515,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/samples/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Sample Collection(Molecular)
-                        </Link>
-                    )}
+                            <Link
+                                href="/samples/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Sample Collection(Molecular)
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -504,13 +529,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/samples-receive"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Sample Receive(Molecular)
-                        </Link>
-                    )}
+                            <Link
+                                href="/samples-receive"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Sample Receive(Molecular)
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -519,13 +544,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/samples"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Sample (Molecular)
-                        </Link>
-                    )}
+                            <Link
+                                href="/samples"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Sample (Molecular)
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -551,13 +576,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/samples"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Result Create(Molecular)
-                        </Link>
-                    )}
+                            <Link
+                                href="/samples"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Result Create(Molecular)
+                            </Link>
+                        )}
 
 
                     {hasAnyRole(auth.user, [
@@ -567,13 +592,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/results"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Results (Molecular)
-                        </Link>
-                    )}
+                            <Link
+                                href="/results"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Results (Molecular)
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -597,13 +622,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/sample/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Sample Receive
-                        </Link>
-                    )}
+                            <Link
+                                href="/sample/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Sample Receive
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -612,13 +637,13 @@ const SidebarMenu = () => {
                         "user",
                         "general",
                     ]) && (
-                        <Link
-                            href="/sample"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Sample
-                        </Link>
-                    )}
+                            <Link
+                                href="/sample"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Sample
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -626,13 +651,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/dope-summary"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/dope-summary"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -653,13 +678,13 @@ const SidebarMenu = () => {
                         "admin",
                         "sub-admin",
                     ]) && (
-                        <Link
-                            href="/result/create"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Result Input
-                        </Link>
-                    )}
+                            <Link
+                                href="/result/create"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Result Input
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -667,13 +692,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/result"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Manage Result
-                        </Link>
-                    )}
+                            <Link
+                                href="/result"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Manage Result
+                            </Link>
+                        )}
 
                     {hasAnyRole(auth.user, [
                         "super-admin",
@@ -681,13 +706,13 @@ const SidebarMenu = () => {
                         "sub-admin",
                         "user",
                     ]) && (
-                        <Link
-                            href="/dope-summary"
-                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
-                        >
-                            Date Wise Summary
-                        </Link>
-                    )}
+                            <Link
+                                href="/dope-summary"
+                                className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            >
+                                Date Wise Summary
+                            </Link>
+                        )}
                 </div>
             )}
 
@@ -837,6 +862,7 @@ const SidebarMenu = () => {
                     )}
                 </div>
             )}
+
             {dropdownState.settings && (
                 <div className="flex flex-col">
                     {hasAnyRole(auth.user, ["super-admin", "admin"]) && (
@@ -849,6 +875,20 @@ const SidebarMenu = () => {
                     )}
                 </div>
             )}
+
+            {dropdownState.settings && (
+                <div className="flex flex-col">
+                    {hasAnyRole(auth.user, ["super-admin", "admin","sub-admin"]) && (
+                        <Link
+                            className="hover:bg-yellow-200 font-bold btn btn-blue rounded"
+                            href="/agencies"
+                        >
+                            Manage Agency
+                        </Link>
+                    )}
+                </div>
+            )}
+
         </div>
     );
 };

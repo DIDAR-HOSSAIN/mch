@@ -10,6 +10,13 @@ use Inertia\Inertia;
 
 class LeaveController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:leave-list|leave-create|leave-edit|leave-delete', ['only' => ['index', 'store']]);
+        $this->middleware('permission:leave-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:leave-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:leave-delete', ['only' => ['destroy']]);
+    }
     /**
      * Display a listing of the resource.
      */

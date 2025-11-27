@@ -3,7 +3,8 @@ import { Head, Link } from "@inertiajs/react";
 import AdminDashboardLayout from "@/backend/Dashboard/AdminDashboardLayout";
 
 const ShowPreMedical = ({ auth, preMedical }) => {
-    
+    console.log(preMedical);
+
     const formatDate = (date) => new Date(date).toLocaleDateString("en-GB");
 
     return (
@@ -101,6 +102,7 @@ const ShowPreMedical = ({ auth, preMedical }) => {
                     <p><span className="font-medium">Is Free:</span> {preMedical.is_free ? "Yes" : "No"}</p>
                     <p><span className="font-medium">Country Name:</span> {preMedical.country_name}</p>
                     <p><span className="font-medium">Serial No:</span> {preMedical.serial_no}</p>
+                        <p><span className="font-medium">Agency:</span> {preMedical.agency}</p>
                 </div>
             </div>
 

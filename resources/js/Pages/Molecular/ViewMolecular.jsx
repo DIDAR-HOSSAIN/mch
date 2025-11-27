@@ -83,8 +83,8 @@ const ViewMolecular = ({ auth, moleculars }) => {
                 });
             }
         });
-    };    
-    
+    };
+
 
     return (
         <AdminDashboardLayout
@@ -204,6 +204,7 @@ const ViewMolecular = ({ auth, moleculars }) => {
                                         {hasAnyRole(auth.user, [
                                             "super-admin",
                                             "admin",
+                                            "sub_admin"
                                         ]) && (
                                         <Link
                                             tabIndex="1"

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PreMedical;
 use App\Http\Requests\StorePreMedicalRequest;
 use App\Http\Requests\UpdatePreMedicalRequest;
+use App\Models\Agency;
 use App\Models\Country;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -22,9 +23,10 @@ class PreMedicalController extends Controller
         $this->middleware('permission:pre-medical-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:pre-medical-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:pre-medical-delete', ['only' => ['destroy']]);
-        // $this->middleware('permission:pre-medical-summary-report', ['only' => ['summaryReport']]);
-        // $this->middleware('permission:pre-medical-summary-details', ['only' => ['summaryDetails']]);
-        // $this->middleware('permission:pre-medical-due-check', ['only' => ['duesCheck']]);
+        $this->middleware('permission:pre-medical-money-receipt', ['only' => ['premedicalMoneyReceipt']]);
+        $this->middleware('permission:pre-medical-summary-report', ['only' => ['summaryReport']]);
+        $this->middleware('permission:pre-medical-summary-details', ['only' => ['summaryDetails']]);
+        $this->middleware('permission:pre-medical-due-check', ['only' => ['duesCheck']]);
     }
 
     /**
@@ -48,10 +50,12 @@ class PreMedicalController extends Controller
     public function create()
     {
         $countries = Country::select('name', 'country_code')->get();
+        $agencies = Agency::select('id', 'agency_id', 'agency_name')->get();
 
         return inertia('Gamca/Pre-Medical/CreatePreMedical', [
             'auth' => ['user' => auth()->user()],
             'countries' => $countries,
+            'agencies' => $agencies,
         ]);
     }
 
@@ -96,6 +100,7 @@ class PreMedicalController extends Controller
                 'mimes:jpeg,png,jpg,gif',
                 'max:1024',
             ],
+            'agency'       => 'nullable|string|max:50',
         ]);
 
         if ($user = Auth::user()) {
@@ -209,6 +214,7 @@ class PreMedicalController extends Controller
     public function edit($id)
     {
         $preMedical = PreMedical::findOrFail($id);
+        $agencies = Agency::select('id', 'agency_id', 'agency_name')->get();
 
         if (!$preMedical) {
             abort(404); // Or handle the error as needed
@@ -216,6 +222,7 @@ class PreMedicalController extends Controller
 
         return Inertia::render('Gamca/Pre-Medical/EditPreMedical', [
             'preMedical' => $preMedical,
+            'agencies' => $agencies,
             'message' => session('message'),
         ]);
     }

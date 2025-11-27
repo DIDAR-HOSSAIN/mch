@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import { CSVLink } from "react-csv";
 import { useReactToPrint } from "react-to-print";
 import AdminDashboardLayout from "@/backend/Dashboard/AdminDashboardLayout";
+import { hasAnyRole, hasRole } from "@/backend/Utils/RoleCheck";
 
 const ViewPreMedical = ({ auth, preMedicals = [] }) => {
     const { flash } = usePage().props;
@@ -47,14 +48,18 @@ const ViewPreMedical = ({ auth, preMedicals = [] }) => {
             data = data.filter((item) => {
                 const firstName = item.first_name?.toLowerCase() || "";
                 const lastName = item.last_name?.toLowerCase() || "";
-                const passport = item.passport_no?.toLowerCase() || "";
                 const fullName = `${firstName} ${lastName}`;
+                const passport = item.passport_no?.toLowerCase() || "";
+                const premedicalId = item.pre_medical_id?.toLowerCase() || "";
+                const agency = item.agency?.toLowerCase() || "";
 
                 return (
                     firstName.includes(lower) ||
                     lastName.includes(lower) ||
                     fullName.includes(lower) ||
-                    passport.includes(lower)
+                    passport.includes(lower) ||
+                    premedicalId.includes(lower) ||
+                    agency.includes(lower)
                 );
             });
         }
@@ -125,11 +130,17 @@ const ViewPreMedical = ({ auth, preMedicals = [] }) => {
                         <label className="text-sm font-medium">Search</label>
                         <input
                             type="text"
-                            placeholder="Name / Passport"
+                            placeholder="ID/Name / Passport/Agency"
                             className="border rounded-lg px-3 py-2 w-full sm:w-52 md:w-60 text-sm"
                             value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onChange={(e) => {
+                                let value = e.target.value;
+                                value = value.replace(/[\u200B-\u200D\uFEFF]/g, ""); // invisible spaces
+                                value = value.replace(/\s+/g, " ").trim(); // normal cleanup
+                                setSearchTerm(value);
+                            }}
                         />
+
                     </div>
 
                     <div className="flex flex-col">
@@ -173,12 +184,14 @@ const ViewPreMedical = ({ auth, preMedicals = [] }) => {
                     </div>
 
                     <div className="flex flex-wrap gap-2 sm:ml-auto w-full sm:w-auto">
-                        <Link
-                            href="/pre-medical/create"
-                            className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700 w-full sm:w-auto text-center"
-                        >
-                            + Add New
-                        </Link>
+                        {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin"]) && (
+                            <Link
+                                href="/pre-medical/create"
+                                className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700 w-full sm:w-auto text-center"
+                            >
+                                + Add New
+                            </Link>
+                        )}
                         <CSVLink
                             data={filteredData || []}
                             filename="PreMedical_Report.csv"
@@ -240,30 +253,37 @@ const ViewPreMedical = ({ auth, preMedicals = [] }) => {
                                             {item.amount ? parseFloat(item.amount).toFixed(2) : "0.00"}
                                         </td>
                                         <td className="px-3 py-2 text-center space-x-1 print:hidden">
-                                            <Link
-                                                href={`/pre-medical-inv/${item.id}`}
-                                                className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Receipt
-                                            </Link>
-                                            <Link
-                                                href={`/pre-medical/${item.id}`}
-                                                className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Show
-                                            </Link>
-                                            <Link
-                                                href={`/pre-medical/${item.id}/edit`}
-                                                className="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Edit
-                                            </Link>
-                                            <button
-                                                onClick={() => handleDelete(item.id)}
-                                                className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Delete
-                                            </button>
+                                            {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin"]) && (
+                                                <>
+                                                    <Link
+                                                        href={`/pre-medical-inv/${item.id}`}
+                                                        className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs"
+                                                    >
+                                                        Receipt
+                                                    </Link>
+                                                    <Link
+                                                        href={`/pre-medical/${item.id}`}
+                                                        className="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded text-xs"
+                                                    >
+                                                        Show
+                                                    </Link>
+                                                    <Link
+                                                        href={`/pre-medical/${item.id}/edit`}
+                                                        className="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded text-xs"
+                                                    >
+                                                        Edit
+                                                    </Link>
+                                                </>
+                                            )}
+
+                                            {hasRole(auth.user, "super-admin") && (
+                                                <button
+                                                    onClick={() => handleDelete(item.id)}
+                                                    className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs"
+                                                >
+                                                    Delete
+                                                </button>
+                                            )}
                                         </td>
                                     </tr>
                                 ))

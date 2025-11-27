@@ -3,6 +3,7 @@ import { Head, Link, router, usePage } from "@inertiajs/react";
 import AdminDashboardLayout from "@/backend/Dashboard/AdminDashboardLayout";
 import Swal from "sweetalert2";
 import { CSVLink } from "react-csv";
+import { hasAnyRole, hasRole } from "@/backend/Utils/RoleCheck";
 
 const ViewRepeatTest = ({ auth, repeatTests }) => {
     const { flash } = usePage().props;
@@ -151,12 +152,14 @@ const ViewRepeatTest = ({ auth, repeatTests }) => {
                     </div>
 
                     <div className="flex gap-2">
-                        <Link
-                            href={route("repeat-test.create")}
-                            className="bg-green-600 text-white px-4 py-2 rounded-md"
-                        >
-                            + Add Repeat
-                        </Link>
+                        {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin"]) && (
+                            <Link
+                                href={route("repeat-test.create")}
+                                className="bg-green-600 text-white px-4 py-2 rounded-md"
+                            >
+                                + Add Repeat
+                            </Link>
+                        )}
                         <CSVLink
                             data={filteredData}
                             filename="RepeatTest_Report.csv"
@@ -216,25 +219,31 @@ const ViewRepeatTest = ({ auth, repeatTests }) => {
                                             {parseFloat(test.net_pay).toFixed(2)}
                                         </td>
                                         <td className="border p-2 text-center space-x-2">
-                                            <Link
-                                                href={`/repeat-tests/${test.id}/print`}
-                                                target="_blank"
-                                                className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-xs"
-                                            >
-                                                Print
-                                            </Link>
-                                            <Link
-                                                href={`/repeat-test/${test.id}/edit`}
-                                                className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-xs"
-                                            >
-                                                Edit
-                                            </Link>
-                                            <button
-                                                onClick={() => handleDelete(test.id)}
-                                                className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs"
-                                            >
-                                                Delete
-                                            </button>
+                                            {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin"]) && (
+                                                <>
+                                                    <Link
+                                                        href={`/repeat-tests/${test.id}/receipt`}
+                                                        target="_blank"
+                                                        className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-xs"
+                                                    >
+                                                        Receipt
+                                                    </Link>
+                                                    <Link
+                                                        href={`/repeat-test/${test.id}/edit`}
+                                                        className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-xs"
+                                                    >
+                                                        Edit
+                                                    </Link>
+                                                </>
+                                            )}
+                                            {hasRole(auth.user, "super-admin") && (
+                                                <button
+                                                    onClick={() => handleDelete(test.id)}
+                                                    className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs"
+                                                >
+                                                    Delete
+                                                </button>
+                                            )}
                                         </td>
                                     </tr>
                                 ))
@@ -257,8 +266,8 @@ const ViewRepeatTest = ({ auth, repeatTests }) => {
                                 <button
                                     key={page}
                                     className={`px-3 py-1 border rounded ${page === currentPage
-                                            ? "bg-blue-500 text-white"
-                                            : "bg-white"
+                                        ? "bg-blue-500 text-white"
+                                        : "bg-white"
                                         }`}
                                     onClick={() => setCurrentPage(page)}
                                 >

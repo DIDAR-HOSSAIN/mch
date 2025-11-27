@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -28,8 +29,6 @@ use App\Http\Controllers\PreMedicalController;
 use App\Http\Controllers\PremedicalSampleController;
 use App\Http\Controllers\RepeatTestController;
 use App\Http\Controllers\RosterController;
-use App\Models\PreMedical;
-use App\Models\PremedicalSample;
 use App\Models\Thana;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -88,6 +87,17 @@ Route::middleware(['auth', 'check_user_status', 'check_roles:super-admin, admin'
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    //Attendance Route
+    Route::get('/attendance/sync/create', [AttendanceController::class, 'syncCreate']);
+    Route::get('/attendance/sync', [AttendanceController::class, 'sync']);
+    Route::resource('/attendance', AttendanceController::class);
+    Route::get('/attendance/roster/{employee_id}/{date}', [AttendanceController::class, 'getRoster']);
+    Route::resource('/employees', EmployeeController::class);
+    Route::resource('/rosters', RosterController::class);
+    Route::resource('/assign-employee-roster', AssignEmployeeRosterController::class);
+    Route::resource('/leave', LeaveController::class);
+    Route::resource('/holidays', HolidayController::class);
 });
 
 //Sub Admin route
@@ -139,33 +149,23 @@ Route::middleware(['auth', 'check_roles:super-admin, admin, sub-admin, user, gen
 
     Route::get('/results/{patientId}/reports', [MolecularResultController::class, 'generateReport'])->name('results.reports');
     Route::get('/results/{patientId}/report-sign', [MolecularResultController::class, 'generateReportWithSign'])->name('results.sign');
+
+    //Pre medical entry
+    Route::resource('/pre-medical', PreMedicalController::class);
+    Route::get('pre-medical-inv/{id}', [PreMedicalController::class, 'premedicalMoneyReceipt'])->name('premedical.receipt');
+    Route::get('pre-medical/summary/report', [PreMedicalController::class, 'summaryReport'])->name('pre-medical.summary');
+    Route::get('pre-medical/summary/details', [PreMedicalController::class, 'summaryDetails'])->name('pre-medical.summary.details');
+    Route::get('pre-medical/dues/details', [PreMedicalController::class, 'duesCheck'])->name('pre-medical.dues.details');
+
+    //Sample Collection
+    Route::resource('/premedical-sample', PremedicalSampleController::class);
+
+    //Repeat Test
+    Route::resource('/repeat-test', RepeatTestController::class);
+    Route::get('/repeat-tests/{id}/receipt', [RepeatTestController::class, 'repeatMoneyReceipt'])->name('repeat-tests.receipt');
 });
 
-Route::get('/attendance/sync/create', [AttendanceController::class, 'syncCreate']);
-Route::get('/attendance/sync', [AttendanceController::class, 'sync']);
-Route::resource('/attendance', AttendanceController::class);
-Route::get('/attendance/roster/{employee_id}/{date}', [AttendanceController::class, 'getRoster']);
-Route::resource('/employees', EmployeeController::class);
-Route::resource('/rosters', RosterController::class);
-Route::resource('/assign-employee-roster', AssignEmployeeRosterController::class);
-Route::resource('/leave', LeaveController::class);
-Route::resource('/holidays', HolidayController::class);
-
-
-//Pre medical entry
-Route::resource('/pre-medical', PreMedicalController::class);
-Route::get('pre-medical-inv/{id}', [PreMedicalController::class, 'premedicalMoneyReceipt'])->name('premedical.receipt');
-Route::get('pre-medical/summary/report', [PreMedicalController::class, 'summaryReport'])->name('pre-medical.summary');
-Route::get('pre-medical/summary/details', [PreMedicalController::class, 'summaryDetails'])->name('pre-medical.summary.details');
-Route::get('pre-medical/dues/details', [PreMedicalController::class, 'duesCheck'])->name('pre-medical.dues.details');
-
-//Sample Collection
-Route::resource('/premedical-sample', PremedicalSampleController::class);
-
-//Repeat Test
-Route::resource('/repeat-test', RepeatTestController::class);
-Route::get('/repeat-tests/{id}/print', [RepeatTestController::class, 'print'])->name('repeat-tests.print');
-
+Route::resource('/agencies', AgencyController::class);
 
 
 // Route::middleware('auth')->group(function () {

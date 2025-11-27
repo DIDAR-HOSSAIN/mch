@@ -39,6 +39,7 @@ class PreMedical extends Model
         'gcc_slip_date',
         'expire_days',
         'photo',
+        'agency',
         'user_name'
     ];
 

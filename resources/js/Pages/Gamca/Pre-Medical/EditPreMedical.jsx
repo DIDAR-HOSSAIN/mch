@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 import Select from "react-select";
 import "react-datepicker/dist/react-datepicker.css";
 
-const EditPreMedical = ({ auth, preMedical }) => {
+const EditPreMedical = ({ auth, preMedical, agencies }) => {
     const countryOptions = [
         { value: "qa", label: "Qatar" },
         { value: "ksa", label: "Saudi Arabia" },
@@ -44,6 +44,7 @@ const EditPreMedical = ({ auth, preMedical }) => {
         gcc_slip_date: preMedical.gcc_slip_date?.split("T")[0] || "",
         expire_days: preMedical.expire_days || "",
         photo: null,
+        agency: preMedical.agency || "",
     });
 
     // --- States for Dates and Image Preview ---
@@ -552,6 +553,30 @@ const EditPreMedical = ({ auth, preMedical }) => {
                                         </div>
                                     </div>
                                 </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-600">
+                                        Agency
+                                    </label>
+
+                                    <select
+                                        name="agency_id"
+                                        value={data.agency}
+                                        onChange={(e) => setData("agency", e.target.value)}
+                                        className="w-full border rounded px-3 py-2"
+                                    >
+                                        <option value="">Select Agency</option>
+
+                                        {agencies?.map((a) => (
+                                            <option key={a.id} value={a.agency}>
+                                                {a.agency_id}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                    {/* <InputError message={errors.agency_id} /> */}
+                                </div>
+
                             </div>
                         </div>
                     </div>

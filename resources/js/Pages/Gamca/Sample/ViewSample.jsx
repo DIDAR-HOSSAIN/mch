@@ -4,6 +4,7 @@ import { useReactToPrint } from "react-to-print";
 import BarcodeLabel from "./BarcodeLabel";
 import AdminDashboardLayout from "@/backend/Dashboard/AdminDashboardLayout";
 import { CSVLink } from "react-csv";
+import { hasAnyRole, hasRole } from "@/backend/Utils/RoleCheck";
 
 export default function ViewSample({ auth }) {
     const { samples } = usePage().props;
@@ -157,12 +158,14 @@ export default function ViewSample({ auth }) {
 
                     {/* Buttons (Add + Export) */}
                     <div className="flex gap-2">
-                        <Link
-                            href={route("premedical-sample.create")}
-                            className="bg-green-600 text-white px-4 py-2 rounded-md"
-                        >
-                            + Add Sample
-                        </Link>
+                        {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin", "user"]) && (
+                            <Link
+                                href={route("premedical-sample.create")}
+                                className="bg-green-600 text-white px-4 py-2 rounded-md"
+                            >
+                                + Add Sample
+                            </Link>
+                        )}
 
                         <CSVLink
                             data={filteredData}
@@ -205,26 +208,32 @@ export default function ViewSample({ auth }) {
                                         <td className="border px-2 py-1 text-center">{sample.user_name}</td>
 
                                         <td className="border px-2 py-1 text-center flex justify-center gap-1">
-                                            <button
-                                                onClick={() => printBarcode(sample)}
-                                                className="bg-blue-600 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Print
-                                            </button>
+                                            {hasAnyRole(auth.user, ["super-admin", "admin", "sub-admin", "user"]) && (
+                                                <>
+                                                    <button
+                                                        onClick={() => printBarcode(sample)}
+                                                        className="bg-blue-600 text-white px-2 py-1 rounded text-xs"
+                                                    >
+                                                        Print
+                                                    </button>
 
-                                            <button
-                                                onClick={() => handleEdit(sample.id)}
-                                                className="bg-yellow-500 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Edit
-                                            </button>
+                                                    <button
+                                                        onClick={() => handleEdit(sample.id)}
+                                                        className="bg-yellow-500 text-white px-2 py-1 rounded text-xs"
+                                                    >
+                                                        Edit
+                                                    </button>
+                                                </>
+                                            )}
 
-                                            <button
-                                                onClick={() => handleDelete(sample.id)}
-                                                className="bg-red-600 text-white px-2 py-1 rounded text-xs"
-                                            >
-                                                Delete
-                                            </button>
+                                            {hasRole(auth.user, "super-admin") && (
+                                                <button
+                                                    onClick={() => handleDelete(sample.id)}
+                                                    className="bg-red-600 text-white px-2 py-1 rounded text-xs"
+                                                >
+                                                    Delete
+                                                </button>
+                                            )}
                                         </td>
                                     </tr>
                                 ))
@@ -257,8 +266,8 @@ export default function ViewSample({ auth }) {
                             key={page}
                             onClick={() => setCurrentPage(page)}
                             className={`px-3 py-1 border rounded ${currentPage === page
-                                    ? "bg-blue-600 text-white"
-                                    : "bg-gray-100"
+                                ? "bg-blue-600 text-white"
+                                : "bg-gray-100"
                                 }`}
                         >
                             {page}

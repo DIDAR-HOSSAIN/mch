@@ -2,7 +2,7 @@ import React from "react";
 import Barcode from "react-barcode";
 
 const BarcodeLabel = ({ entry }) => {
-    console.log('barcode', entry);
+    // console.log('barcode', entry);
     return (
         <div
             style={{

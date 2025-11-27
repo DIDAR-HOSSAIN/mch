@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pre_medicals', function (Blueprint $table) {
             $table->id();
-            $table->string('pre_medical_id')->unique()->nullable(); 
+            $table->string('pre_medical_id')->unique()->nullable();
             $table->string('country_code');
             $table->string('passport_no');
             $table->integer('passport_validity')->default(5);
@@ -40,6 +40,8 @@ return new class extends Migration
             $table->date('gcc_slip_date')->nullable();
             $table->integer('expire_days')->nullable();
             $table->string('photo')->nullable(); // store file path
+            $table->string('agency');
+            $table->string('user_name');
             $table->timestamps();
         });
     }

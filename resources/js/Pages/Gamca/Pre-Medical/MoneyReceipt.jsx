@@ -29,7 +29,6 @@ const MoneyReceipt = ({ auth, receipt }) => {
             min-height: 297mm !important;
             margin: 0 auto !important;
             background: white !important;
-            border: 1px solid #333 !important;
             box-sizing: border-box !important;
             page-break-after: always !important;
             display: flex;
@@ -81,7 +80,7 @@ const MoneyReceipt = ({ auth, receipt }) => {
                 {/* 👇 Printable Area */}
                 <div ref={printRef}>
                     {/* Page 1: Money Receipt */}
-                    <div className="a4-page shadow-lg rounded-md">
+                    <div className="a4-page rounded-md">
                         <ReceiptSection
                             title="MONEY RECEIPT (OFFICE COPY)"
                             receipt={receipt}
@@ -160,7 +159,7 @@ const ReceiptSection = ({ title, receipt, formatDate, showAuthTable }) => (
                 <p><strong>Daily Serial:</strong> {receipt?.serial_no}</p>
                 <p><strong>GCC Slip No:</strong> {receipt?.gcc_slip_no}</p>
                 <p><strong>GCC Slip Date:</strong> {formatDate(receipt?.gcc_slip_date)}</p>
-                <p><strong>Expired:</strong> {formatDate(receipt?.expire_days)}</p>
+                {/* <p><strong>Expired:</strong> {formatDate(receipt?.expire_days)}</p> */}
                 <p><strong>Mobile:</strong> {receipt?.mobile_no}</p>
             </div>
         </div>

@@ -16,6 +16,19 @@ use Inertia\Inertia;
 
 class RepeatTestController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:repeat-test-list|repeat-test-create|repeat-test-edit|repeat-test-delete', ['only' => ['index', 'store']]);
+        $this->middleware('permission:repeat-test-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:repeat-test-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:repeat-test-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:repeat-test-money-receipt', ['only' => ['repeatMoneyReceipt']]);
+        // $this->middleware('permission:repeat-test-summary-report', ['only' => ['summaryReport']]);
+        // $this->middleware('permission:repeat-test-summary-details', ['only' => ['summaryDetails']]);
+        // $this->middleware('permission:repeat-test-due-check', ['only' => ['duesCheck']]);
+        //comments gulo already permission table add ase
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -99,7 +112,7 @@ class RepeatTestController extends Controller
 
             DB::commit();
             // ✅ Redirect to print view
-            return redirect()->route('repeat-tests.print', $repeatTest->id);
+            return redirect()->route('repeat-tests.receipt', $repeatTest->id);
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error' => $e->getMessage()]);
@@ -183,7 +196,7 @@ class RepeatTestController extends Controller
         }
     }
 
-    public function print($id)
+    public function repeatMoneyReceipt($id)
     {
         $data = RepeatTest::with(['items.medicalTest', 'preMedical'])->findOrFail($id);
         return Inertia::render('Gamca/RepeatTest/RepeatMoneyReceipt', [

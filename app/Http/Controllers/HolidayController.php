@@ -9,6 +9,13 @@ use Inertia\Inertia;
 
 class HolidayController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:holiday-list|holiday-create|holiday-edit|holiday-delete', ['only' => ['index', 'store']]);
+        $this->middleware('permission:holiday-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:holiday-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:holiday-delete', ['only' => ['destroy']]);
+    }
     /**
      * Display a listing of the resource.
      */
