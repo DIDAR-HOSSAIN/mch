@@ -16,7 +16,7 @@ export default function MedicalExaminationForm({ receipt }) {
                     <div className="text-center">
                         <h1 className="font-bold text-xl uppercase">Medical Centre</h1>
                         <p>953, O.R. Nizam Road, Panchlaish, Chattogram-400</p>
-                        <p>Mobile: +88018883077569 | GCC Code: 05/02/23</p>
+                        <p>Mobile: +8801883077569 | GCC Code: 05/02/23</p>
                         <h2 className="font-bold underline my-2 text-base">
                             MEDICAL EXAMINATION REPORT
                         </h2>

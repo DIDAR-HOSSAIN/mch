@@ -27,6 +27,7 @@ return new class extends Migration
             $table->enum('sex', ['MALE', 'FEMALE', 'OTHER'])->default('MALE');
             $table->string('nationality')->default('BANGLADESHI');
             $table->string('religion');
+            $table->enum('religion', ['Islam','Hinduism','Christianity','Sikh','Buddhism','Others','N/A'])->default('Islam');
             $table->string('profession');
             $table->date('report_date')->nullable();
             $table->integer('report_after_days')->nullable();

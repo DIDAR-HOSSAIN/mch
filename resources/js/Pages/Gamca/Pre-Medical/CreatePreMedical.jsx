@@ -27,7 +27,7 @@ const CreatePreMedical = ({ auth, countries, agencies }) => {
         date_of_birth: "",
         sex: "MALE",
         nationality: "BANGLADESHI",
-        religion: "ISLAM",
+        religion: "Islam",
         profession: "LABOUR",
         report_after_days: "",
         report_date: "",
@@ -348,14 +348,30 @@ const CreatePreMedical = ({ auth, countries, agencies }) => {
                                     <label className="block text-sm font-semibold mb-1">
                                         Religion <span className="text-red-600">*</span>
                                     </label>
-                                    <input
+                                    <select
+                                        value={data.religion}
+                                        required
+                                        onChange={(e) =>
+                                            setData("religion", e.target.value)
+                                        }
+                                        className="w-full border rounded px-2 py-1"
+                                    >
+                                        <option>Islam</option>
+                                        <option>Hinduism</option>
+                                        <option>Christianity</option>
+                                        <option>Sikh</option>
+                                        <option>Bhuddism</option>
+                                        <option>Others</option>
+                                        <option>N/A</option>
+                                    </select>
+                                    {/* <input
                                         type="text"
                                         placeholder="Religion"
                                         value={data.religion}
                                         required
                                         onChange={(e) => setData("religion", e.target.value)}
                                         className="w-full border rounded px-2 py-1"
-                                    />
+                                    /> */}
                                 </div>
                             </div>
 

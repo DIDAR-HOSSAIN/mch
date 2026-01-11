@@ -30,7 +30,7 @@ const EditPreMedical = ({ auth, preMedical, agencies }) => {
         date_of_birth: preMedical.date_of_birth?.split("T")[0] || "",
         sex: preMedical.sex || "MALE",
         nationality: preMedical.nationality || "BANGLADESHI",
-        religion: preMedical.religion || "ISLAM",
+        religion: preMedical.religion || "Islam",
         profession: preMedical.profession || "LABOUR",
         report_after_days: preMedical.report_after_days || "",
         report_date: preMedical.report_date?.split("T")[0] || "",
@@ -343,14 +343,29 @@ const EditPreMedical = ({ auth, preMedical, agencies }) => {
                                     <label className="block text-sm font-semibold mb-1">
                                         Religion
                                     </label>
-                                    <input
+                                    <select
+                                        value={data.religion}
+                                        onChange={(e) =>
+                                            setData("religion", e.target.value)
+                                        }
+                                        className="w-full border rounded px-2 py-1"
+                                    >
+                                        <option>Islam</option>
+                                        <option>Hinduism</option>
+                                        <option>Christianity</option>
+                                        <option>Sikh</option>
+                                        <option>Bhuddism</option>
+                                        <option>Others</option>
+                                        <option>N/A</option>
+                                    </select>
+                                    {/* <input
                                         type="text"
                                         value={data.religion}
                                         onChange={(e) =>
                                             setData("religion", e.target.value)
                                         }
                                         className="w-full border rounded px-2 py-1"
-                                    />
+                                    /> */}
                                 </div>
                             </div>
 

@@ -73,7 +73,7 @@ class PreMedicalController extends Controller
             'date_of_birth'     => 'required|date',
             'sex'               => 'required|in:MALE,FEMALE,OTHER',
             'nationality'       => 'required|string|max:100',
-            'religion'          => 'required|string|max:100',
+            'religion'          => 'required|in:Islam,Hinduism,Christianity,Sikh,Bhuddism,Others,N/A',
             'profession'        => 'required|string|max:100',
             'mobile_no'         => 'required|string|max:20',
 
