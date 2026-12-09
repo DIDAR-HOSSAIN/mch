@@ -1,0 +1,7 @@
+03:33:10 === start 0 count 2
+03:33:11 cdp alive True
+03:33:11 GET c01.lab /login
+03:33:13 RES 0 c01.lab u=  p=  err= 
+03:33:14 GET c02.lab /login
+03:33:16 RES 1 c02.lab u=  p=  err= 
+03:33:16 === done

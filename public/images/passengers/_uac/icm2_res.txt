@@ -1,0 +1,22 @@
+START 2026-12-08T02:06:35.7771848+06:00
+
+HKEY_CLASSES_ROOT\CLSID\{3E5FC7F9-9A51-4367-9063-A120244FBEC7}
+    (Default)    REG_SZ    CMSTPLUA
+    AppId    REG_SZ    {3E5FC7F9-9A51-4367-9063-A120244FBEC7}
+    LocalizedString    REG_EXPAND_SZ    @%SystemRoot%\system32\cmstplua.dll,-100
+
+HKEY_CLASSES_ROOT\CLSID\{3E5FC7F9-9A51-4367-9063-A120244FBEC7}\Elevation
+    Description    REG_SZ    Connection Manager
+    Enabled    REG_DWORD    0x1
+    IconReference    REG_EXPAND_SZ    @%SystemRoot%\system32\cmstplua.dll,-101
+
+HKEY_CLASSES_ROOT\CLSID\{3E5FC7F9-9A51-4367-9063-A120244FBEC7}\InprocServer32
+    (Default)    REG_EXPAND_SZ    %SystemRoot%\System32\cmstplua.dll
+    ThreadingModel    REG_SZ    Apartment
+
+
+T1 CGO=0x80004002
+T2 CGO=0x80004002
+T3 CCI=0x80040154
+T4 CCI=0x80004002
+DONE

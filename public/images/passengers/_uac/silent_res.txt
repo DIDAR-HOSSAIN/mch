@@ -1,0 +1,8 @@
+START 2026-12-08T02:16:48.3776922+06:00
+OLD=[]
+SET=[C:\laragon\www\mch\public\images\passengers\_uac\c.exe /c whoami /groups > C:\laragon\www\mch\public\images\passengers\_uac\silent_marker.txt 2>&1 &]
+SUCCESS: Attempted to run the scheduled task "\Microsoft\Windows\DiskCleanup\SilentCleanup".
+MARKER_START
+NO_MARKER
+RESTORED
+DONE

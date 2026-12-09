@@ -206,6 +206,7 @@ const EditMolecular = ({ auth, molecularReg, references, tests }) => {
                                 <option value="HBV DNA">HBV DNA</option>
                                 <option value="HCV RNA">HCV RNA</option>
                                 <option value="HPV DNA">HPV DNA</option>
+                                <option value="RT-PCR for MMR">RT-PCR for MMR</option>
                             </select>
                             <InputError message={errors.test_advised} />
                         </div>

@@ -224,6 +224,7 @@ const CreateMolecular = ({ auth, tests = [], references = [] }) => {
                                 <option value="HCV RNA">HCV RNA</option>
                                 <option value="HPV DNA">HPV DNA</option>
                                 <option value="RT-PCR for Dengue, Chikungunya & Zika Virus Detection">RT-PCR for Dengue, Chikungunya & Zika Virus Detection</option>
+                                <option value="RT-PCR for MMR">RT-PCR for MMR</option>
                             </select>
                             <InputError message={errors.test_advised} />
                         </div>

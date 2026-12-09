@@ -91,6 +91,12 @@ class MolecularResultController extends Controller
             'results.*.dengue_result' => 'nullable|string',
             'results.*.chikungunya_result' => 'nullable|string',
             'results.*.zika_result' => 'nullable|string',
+            'results.*.pathogen_name_measles_morbilivirus' => 'nullable|string',
+            'results.*.pathogen_name_mumps_virus' => 'nullable|string',
+            'results.*.pathogen_name_rubella_virus' => 'nullable|string',
+            'results.*.measles_morbilivirus_result' => 'nullable|string',
+            'results.*.mumps_virus_result' => 'nullable|string',
+            'results.*.rubella_virus_result' => 'nullable|string',
             'results.*.results' => 'nullable|string',
             'results.*.unit' => 'nullable|string',
             'results.*.result_copies' => 'nullable|string',
@@ -105,8 +111,8 @@ class MolecularResultController extends Controller
 
         foreach ($request->results as $result) {
             $existingResult = MolecularResult::where('patient_id', $result['patient_id'])
-            ->where('test_id', $result['test_id'])
-            ->exists();
+                ->where('test_id', $result['test_id'])
+                ->exists();
 
             if ($existingResult) {
                 $exists = true;
@@ -136,9 +142,26 @@ class MolecularResultController extends Controller
                 'pathogen_name_zika'        => $result['investigation'] === "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses"
                     ? "Zika Virus"
                     : ($result['pathogen_name_zika'] ?? null),
+
                 'dengue_result'      => $result['dengue_result'] ?? null,
                 'chikungunya_result' => $result['chikungunya_result'] ?? null,
                 'zika_result'        => $result['zika_result'] ?? null,
+
+                'pathogen_name_measles_morbilivirus'      => $result['investigation'] === "Multiplex Real-Time RT-PCR for Measles, Mumps & Rubella Viruses"
+                    ? "Measles Morbilivirus"
+                    : ($result['pathogen_name_measles_morbilivirus'] ?? null),
+
+                'pathogen_name_mumps_virus' => $result['investigation'] === "Multiplex Real-Time RT-PCR for Measles, Mumps & Rubella Viruses"
+                    ? "Mumps Virus"
+                    : ($result['pathogen_name_mumps_virus'] ?? null),
+
+                'pathogen_name_rubella_virus' => $result['investigation'] === "Multiplex Real-Time RT-PCR for Measles, Mumps & Rubella Viruses"
+                    ? "Rubella Virus"
+                    : ($result['pathogen_name_rubella_virus'] ?? null),
+
+                'measles_morbilivirus_result'      => $result['measles_morbilivirus_result'] ?? null,
+                'mumps_virus_result' => $result['mumps_virus_result'] ?? null,
+                'rubella_virus_result'        => $result['rubella_virus_result'] ?? null,
                 'unit' => $result['unit'] ?? null,
                 'result_copies' => $result['result_copies'] ?? null,
                 'report_date' => $result['report_date'] ?? null,
@@ -151,11 +174,11 @@ class MolecularResultController extends Controller
 
         if ($exists) {
             return redirect()->route('results.index')
-            ->with('error', 'Some data already exists for patient_id and test_id.');
+                ->with('error', 'Some data already exists for patient_id and test_id.');
         }
 
         return redirect()->route('results.index')
-        ->with('message', 'Results saved successfully.');
+            ->with('message', 'Results saved successfully.');
     }
 
     private function generateMolecularResultId()
@@ -169,8 +192,8 @@ class MolecularResultController extends Controller
 
             try {
                 $latestRegId = DB::table('molecular_results')
-                ->where('result_id', 'like', "$prefix-$currentDate-%")
-                ->lockForUpdate() // Lock the rows to prevent race conditions
+                    ->where('result_id', 'like', "$prefix-$currentDate-%")
+                    ->lockForUpdate() // Lock the rows to prevent race conditions
                     ->max('result_id');
 
                 $serialNumber = $latestRegId ? intval(substr($latestRegId, -3)) + 1 : 1;
@@ -235,6 +258,9 @@ class MolecularResultController extends Controller
                 'dengue_result' => 'nullable|string',
                 'chikungunya_result' => 'nullable|string',
                 'zika_result' => 'nullable|string',
+                'measles_morbilivirus_result' => 'nullable|string',
+                'mumps_virus_result' => 'nullable|string',
+                'rubella_virus_result' => 'nullable|string',
                 'unit' => 'nullable|string',
                 'result_copies' => 'nullable|string',
                 'report_date' => 'nullable|date',

@@ -27,6 +27,9 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
             dengue_result: result.dengue_result || "",
             chikungunya_result: result.chikungunya_result || "",
             zika_result: result.zika_result || "",
+            measles_morbilivirus_result: result.measles_morbilivirus_result || "",
+            mumps_virus_result: result.mumps_virus_result || "",
+            rubella_virus_result: result.rubella_virus_result || "",
         })),
     });
 
@@ -82,7 +85,9 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                     (field) => (
                                         <div key={field}>
                                             <label className="block text-gray-700 font-medium mb-1">
-                                                {field.replace("_", " ").toUpperCase()}
+                                                {field
+                                                    .replace("_", " ")
+                                                    .toUpperCase()}
                                             </label>
                                             <input
                                                 type="text"
@@ -91,69 +96,146 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                                 className="w-full px-4 py-2 border rounded-md bg-gray-100"
                                             />
                                         </div>
-                                    )
+                                    ),
                                 )}
                             </div>
 
                             {/* Editable Fields */}
                             {result.investigation ===
-                                "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses" ? (
+                                "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses" ||
+                            result.investigation ===
+                                "Multiplex Real-Time RT-PCR for Measles, Mumps & Rubella Viruses" ? (
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                     {[
-                                        { field: "investigation", type: "text", readOnly: true },
+                                        {
+                                            field: "investigation",
+                                            type: "text",
+                                            readOnly: true,
+                                        },
                                         {
                                             field: "specimen",
                                             type: "select",
-                                            options: ["Whole Blood", "Plasma", "Serum", "Cervical Swab", "EDTA Whole Blood"],
+                                            options: [
+                                                "Whole Blood",
+                                                "Plasma",
+                                                "Serum",
+                                                "Cervical Swab",
+                                                "EDTA Whole Blood",
+                                                "Nasopharyngeal Swab",
+                                            ],
                                         },
-                                        {
-                                            field: "dengue_result",
-                                            type: "select",
-                                            options: ["Detected", "Not Detected"],
-                                        },
-                                        {
-                                            field: "chikungunya_result",
-                                            type: "select",
-                                            options: ["Detected", "Not Detected"],
-                                        },
-                                        {
-                                            field: "zika_result",
-                                            type: "select",
-                                            options: ["Detected", "Not Detected"],
-                                        },
-                                    ].map(({ field, type, options, readOnly }) => (
-                                        <div key={field}>
-                                            <label className="block text-gray-700 font-medium mb-1">
-                                                {field.replace("_", " ").toUpperCase()}
-                                            </label>
-                                            {type === "select" ? (
-                                                <select
-                                                    value={result[field]}
-                                                    onChange={(e) =>
-                                                        handleChange(index, field, e.target.value)
-                                                    }
-                                                    className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                                                >
-                                                    <option value="">Select</option>
-                                                    {options.map((option) => (
-                                                        <option key={option} value={option}>
-                                                            {option}
+
+                                        ...(result.investigation ===
+                                        "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses"
+                                            ? [
+                                                  {
+                                                      field: "dengue_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                                  {
+                                                      field: "chikungunya_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                                  {
+                                                      field: "zika_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                              ]
+                                            : [
+                                                  {
+                                                      field: "measles_morbilivirus_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                                  {
+                                                      field: "mumps_virus_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                                  {
+                                                      field: "rubella_virus_result",
+                                                      type: "select",
+                                                      options: [
+                                                          "Detected",
+                                                          "Not Detected",
+                                                      ],
+                                                  },
+                                              ]),
+                                    ].map(
+                                        ({
+                                            field,
+                                            type,
+                                            options,
+                                            readOnly,
+                                        }) => (
+                                            <div key={field}>
+                                                <label className="block text-gray-700 font-medium mb-1">
+                                                    {field
+                                                        .replace(/_/g, " ")
+                                                        .toUpperCase()}
+                                                </label>
+
+                                                {type === "select" ? (
+                                                    <select
+                                                        value={result[field]}
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                field,
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                                    >
+                                                        <option value="">
+                                                            Select
                                                         </option>
-                                                    ))}
-                                                </select>
-                                            ) : (
-                                                <input
-                                                    type={type}
-                                                    value={result[field]}
-                                                    readOnly={readOnly}
-                                                    className={`w-full px-4 py-2 border rounded-md ${readOnly
-                                                            ? "bg-gray-100"
-                                                            : "focus:ring-2 focus:ring-blue-500"
+                                                        {options.map(
+                                                            (option) => (
+                                                                <option
+                                                                    key={option}
+                                                                    value={
+                                                                        option
+                                                                    }
+                                                                >
+                                                                    {option}
+                                                                </option>
+                                                            ),
+                                                        )}
+                                                    </select>
+                                                ) : (
+                                                    <input
+                                                        type={type}
+                                                        value={result[field]}
+                                                        readOnly={readOnly}
+                                                        className={`w-full px-4 py-2 border rounded-md ${
+                                                            readOnly
+                                                                ? "bg-gray-100"
+                                                                : "focus:ring-2 focus:ring-blue-500"
                                                         }`}
-                                                />
-                                            )}
-                                        </div>
-                                    ))}
+                                                    />
+                                                )}
+                                            </div>
+                                        ),
+                                    )}
                                     <div>
                                         <label className="block text-gray-700 font-medium mb-1">
                                             Report Date
@@ -161,11 +243,16 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                         <CustomDatePicker
                                             selectedDate={
                                                 result.report_date
-                                                    ? new Date(result.report_date)
+                                                    ? new Date(
+                                                          result.report_date,
+                                                      )
                                                     : new Date()
                                             }
                                             handleDateChange={(date) =>
-                                                handleReportDateChange(index, date)
+                                                handleReportDateChange(
+                                                    index,
+                                                    date,
+                                                )
                                             }
                                         />
                                     </div>
@@ -173,8 +260,16 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                     {[
-                                        { field: "investigation", type: "text", readOnly: true },
-                                        { field: "methodology", type: "text", readOnly: false },
+                                        {
+                                            field: "investigation",
+                                            type: "text",
+                                            readOnly: true,
+                                        },
+                                        {
+                                            field: "methodology",
+                                            type: "text",
+                                            readOnly: false,
+                                        },
                                         {
                                             field: "result_status",
                                             type: "select",
@@ -183,55 +278,107 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                         {
                                             field: "specimen",
                                             type: "select",
-                                            options: ["Whole Blood", "Plasma", "Serum", "Cervical Swab", "EDTA Whole Blood"],
+                                            options: [
+                                                "Whole Blood",
+                                                "Plasma",
+                                                "Serum",
+                                                "Cervical Swab",
+                                                "EDTA Whole Blood",
+                                                "Nasopharyngeal Swab",
+                                            ],
                                         },
-                                        { field: "results", type: "text", readOnly: false },
-                                        ...(result.result_status === "Negative" &&
-                                            result.investigation !==
+                                        {
+                                            field: "results",
+                                            type: "text",
+                                            readOnly: false,
+                                        },
+                                        ...(result.result_status ===
+                                            "Negative" &&
+                                        result.investigation !==
                                             "Human Leukocyte Antigen B 27 (HLA B27) Qualitative"
-                                            ? [{ field: "unit", type: "text", readOnly: false }]
+                                            ? [
+                                                  {
+                                                      field: "unit",
+                                                      type: "text",
+                                                      readOnly: false,
+                                                  },
+                                              ]
                                             : []),
-                                        ...(result.result_status === "Positive" &&
-                                            result.investigation !==
+                                        ...(result.result_status ===
+                                            "Positive" &&
+                                        result.investigation !==
                                             "Human Leukocyte Antigen B 27 (HLA B27) Qualitative"
-                                            ? [{ field: "result_copies", type: "text", readOnly: false }]
+                                            ? [
+                                                  {
+                                                      field: "result_copies",
+                                                      type: "text",
+                                                      readOnly: false,
+                                                  },
+                                              ]
                                             : []),
-                                    ].map(({ field, type, options, readOnly }) => (
-                                        <div key={field}>
-                                            <label className="block text-gray-700 font-medium mb-1">
-                                                {field.replace("_", " ").toUpperCase()}
-                                            </label>
-                                            {type === "select" ? (
-                                                <select
-                                                    value={result[field]}
-                                                    onChange={(e) =>
-                                                        handleChange(index, field, e.target.value)
-                                                    }
-                                                    className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                                                >
-                                                    <option value="">Select</option>
-                                                    {options.map((option) => (
-                                                        <option key={option} value={option}>
-                                                            {option}
+                                    ].map(
+                                        ({
+                                            field,
+                                            type,
+                                            options,
+                                            readOnly,
+                                        }) => (
+                                            <div key={field}>
+                                                <label className="block text-gray-700 font-medium mb-1">
+                                                    {field
+                                                        .replace("_", " ")
+                                                        .toUpperCase()}
+                                                </label>
+                                                {type === "select" ? (
+                                                    <select
+                                                        value={result[field]}
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                field,
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                                    >
+                                                        <option value="">
+                                                            Select
                                                         </option>
-                                                    ))}
-                                                </select>
-                                            ) : (
-                                                <input
-                                                    type={type}
-                                                    value={result[field]}
-                                                    onChange={(e) =>
-                                                        handleChange(index, field, e.target.value)
-                                                    }
-                                                    readOnly={readOnly}
-                                                    className={`w-full px-4 py-2 border rounded-md ${readOnly
-                                                            ? "bg-gray-100"
-                                                            : "focus:ring-2 focus:ring-blue-500"
+                                                        {options.map(
+                                                            (option) => (
+                                                                <option
+                                                                    key={option}
+                                                                    value={
+                                                                        option
+                                                                    }
+                                                                >
+                                                                    {option}
+                                                                </option>
+                                                            ),
+                                                        )}
+                                                    </select>
+                                                ) : (
+                                                    <input
+                                                        type={type}
+                                                        value={result[field]}
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                field,
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        readOnly={readOnly}
+                                                        className={`w-full px-4 py-2 border rounded-md ${
+                                                            readOnly
+                                                                ? "bg-gray-100"
+                                                                : "focus:ring-2 focus:ring-blue-500"
                                                         }`}
-                                                />
-                                            )}
-                                        </div>
-                                    ))}
+                                                    />
+                                                )}
+                                            </div>
+                                        ),
+                                    )}
                                     <div>
                                         <label className="block text-gray-700 font-medium mb-1">
                                             Report Date
@@ -239,11 +386,16 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                         <CustomDatePicker
                                             selectedDate={
                                                 result.report_date
-                                                    ? new Date(result.report_date)
+                                                    ? new Date(
+                                                          result.report_date,
+                                                      )
                                                     : new Date()
                                             }
                                             handleDateChange={(date) =>
-                                                handleReportDateChange(index, date)
+                                                handleReportDateChange(
+                                                    index,
+                                                    date,
+                                                )
                                             }
                                         />
                                     </div>
@@ -260,7 +412,11 @@ const EditMolecularResult = ({ auth, molecularResults }) => {
                                         <textarea
                                             value={result[field]}
                                             onChange={(e) =>
-                                                handleChange(index, field, e.target.value)
+                                                handleChange(
+                                                    index,
+                                                    field,
+                                                    e.target.value,
+                                                )
                                             }
                                             className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
                                             rows="3"

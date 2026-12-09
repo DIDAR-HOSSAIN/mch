@@ -73,6 +73,7 @@ class MolecularRegController extends Controller
                         'HCV RNA',
                         'HPV DNA',
                         'RT-PCR for Dengue, Chikungunya & Zika Virus Detection',
+                        'RT-PCR for MMR',
                     ])
                 ],
                 'gender' => 'required|in:Male,Female,Other',
@@ -217,6 +218,7 @@ class MolecularRegController extends Controller
                         'HCV RNA',
                         'HPV DNA',
                         'RT-PCR for Dengue, Chikungunya & Zika Virus Detection',
+                        'RT-PCR for MMR',
                     ])
                 ],
                 'gender' => 'required|in:Male,Female,Other',

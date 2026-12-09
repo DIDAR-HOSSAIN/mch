@@ -23,11 +23,18 @@ const CreateMolecularResult = ({ auth, tests, molecularReg }) => {
             methodology: "Real-Time PCR based on TaqMan Technology",
             remarks: "",
             comments: "",
+            // Dengue Panel
             dengue_result: "",
             chikungunya_result: "",
             zika_result: "",
+            // MMR Panel
+            measles_morbilivirus_result: "",
+            mumps_virus_result: "",
+            rubella_virus_result: "",
         })),
     });
+    console.log(data);
+
 
     const handleChange = (index, field, value) => {
         const updatedResults = [...data.results];
@@ -44,7 +51,7 @@ const CreateMolecularResult = ({ auth, tests, molecularReg }) => {
         e.preventDefault();
         post(route("results.store"), {
             onSuccess: () => {
-    
+
             },
             onError: (errors) => {
                 alert("An error occurred. Please try again.");
@@ -173,201 +180,371 @@ const CreateMolecularResult = ({ auth, tests, molecularReg }) => {
                                     <select
                                         value={result.specimen}
                                         onChange={(e) =>
-                                            handleChange(index, "specimen", e.target.value)
+                                            handleChange(
+                                                index,
+                                                "specimen",
+                                                e.target.value,
+                                            )
                                         }
                                         className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
                                     >
-                                        <option value="">Select Specimen</option>
-                                        <option value="Whole Blood">Whole Blood</option>
+                                        <option value="">
+                                            Select Specimen
+                                        </option>
+                                        <option value="Whole Blood">
+                                            Whole Blood
+                                        </option>
                                         <option value="Plasma">Plasma</option>
                                         <option value="Serum">Serum</option>
-                                        <option value="Cervical Swab">Cervical Swab</option>
-                                        <option value="EDTA Whole Blood">EDTA Whole Blood</option>
+                                        <option value="Cervical Swab">
+                                            Cervical Swab
+                                        </option>
+                                        <option value="EDTA Whole Blood">
+                                            EDTA Whole Blood
+                                        </option>
+                                        <option value="Nasopharyngeal Swab">
+                                            Nasopharyngeal Swab
+                                        </option>
                                     </select>
                                 </div>
 
                                 {/* If Multiplex, only 3 select boxes */}
-                                {result.investigation ===
-                                    "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses" ? (
+
+                                {/* {result.investigation ===
+                                    "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses" ? ( */}
+                                {[
+                                    "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses",
+                                    "Multiplex Real-Time RT-PCR for Measles, Mumps & Rubella Viruses",
+                                ].includes(result.investigation) ? (
                                     <>
-                                        {/* Dengue */}
+                                        {result.investigation ===
+                                        "Multiplex Real-Time RT-PCR for Dengue, Chikungunya & Zika Viruses" ? (
+                                            <>
+                                                {/* Dengue */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Dengue Virus RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.dengue_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "dengue_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                {/* Chikungunya */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Chikungunya Virus RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.chikungunya_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "chikungunya_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                {/* Zika */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Zika Virus RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.zika_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "zika_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                {/* Measles */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Measles Morbillivirus
+                                                        RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.measles_morbilivirus_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "measles_morbilivirus_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                {/* Mumps */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Mumps Virus RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.mumps_virus_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "mumps_virus_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                                {/* Rubella */}
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Rubella Virus RNA
+                                                    </label>
+                                                    <select
+                                                        value={
+                                                            result.rubella_virus_result
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "rubella_virus_result",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
+                                                    >
+                                                        <option value="">
+                                                            Select
+                                                        </option>
+                                                        <option value="Detected">
+                                                            Detected
+                                                        </option>
+                                                        <option value="Not Detected">
+                                                            Not Detected
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {/* Report Date */}
                                         <div>
                                             <label className="block text-gray-700 font-medium mb-1">
-                                                Dengue Virus RNA
+                                                Report Date
                                             </label>
-                                            <select
-                                                value={result.dengue_result}
-                                                onChange={(e) =>
-                                                    handleChange(index, "dengue_result", e.target.value)
-                                                }
-                                                className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
-                                            >
-                                                <option value="">Select</option>
-                                                <option value="Detected">Detected</option>
-                                                <option value="Not Detected">Not Detected</option>
-                                            </select>
-                                        </div>
 
-                                        {/* Chikungunya */}
-                                        <div>
-                                            <label className="block text-gray-700 font-medium mb-1">
-                                                Chikungunya Virus RNA
-                                            </label>
-                                            <select
-                                                value={result.chikungunya_result}
-                                                onChange={(e) =>
-                                                    handleChange(index, "chikungunya_result", e.target.value)
+                                            <CustomDatePicker
+                                                selectedDate={
+                                                    result.report_date
+                                                        ? new Date(
+                                                              result.report_date,
+                                                          )
+                                                        : new Date()
                                                 }
-                                                className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
-                                            >
-                                                <option value="">Select</option>
-                                                <option value="Detected">Detected</option>
-                                                <option value="Not Detected">Not Detected</option>
-                                            </select>
-                                        </div>
-
-                                        {/* Zika */}
-                                        <div>
-                                            <label className="block text-gray-700 font-medium mb-1">
-                                                Zika Virus RNA
-                                            </label>
-                                            <select
-                                                value={result.zika_result}
-                                                onChange={(e) =>
-                                                    handleChange(index, "zika_result", e.target.value)
+                                                handleDateChange={(date) =>
+                                                    handleReportDateChange(
+                                                        index,
+                                                        date,
+                                                    )
                                                 }
-                                                className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm"
-                                            >
-                                                <option value="">Select</option>
-                                                <option value="Detected">Detected</option>
-                                                <option value="Not Detected">Not Detected</option>
-                                            </select>
+                                            />
                                         </div>
-
-                                            <div>
-                                                <label className="block text-gray-700 font-medium mb-1">
-                                                    Report Date
-                                                </label>
-                                                <CustomDatePicker
-                                                    selectedDate={
-                                                        result.report_date
-                                                            ? new Date(result.report_date)
-                                                            : new Date()
-                                                    }
-                                                    handleDateChange={(date) =>
-                                                        handleReportDateChange(index, date)
-                                                    }
-                                                />
-                                            </div>
                                     </>
                                 ) : (
                                     <>
-                                    <div>
-                                    <label className="block text-gray-700 font-medium mb-1">
-                                        Result Status
-                                    </label>
-                                    <select
-                                        id={`result_status_${index}`} // Unique id for each select
-                                        value={result.result_status}
-                                        onChange={(e) =>
-                                            handleChange(
-                                                index,
-                                                "result_status",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                                    >
-                                        <option value="Negative">
-                                            Negative
-                                        </option>
-                                        <option value="Positive">
-                                            Positive
-                                        </option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label className="block text-gray-700 font-medium mb-1">
-                                        Result
-                                    </label>
-                                    <input
-                                        type="text"
-                                        placeholder="Enter Result"
-                                        value={result.results}
-                                        onChange={(e) =>
-                                            handleChange(
-                                                index,
-                                                "results",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
-                                    />
-                                </div>
-
-                                {result.investigation !==
-                                    "Human Leukocyte Antigen B 27 (HLA B27) Qualitative" &&
-                                    result.result_status === "Negative" && (
                                         <div>
                                             <label className="block text-gray-700 font-medium mb-1">
-                                                Unit
+                                                Result Status
                                             </label>
-                                            <input
-                                                type="text"
-                                                placeholder="Enter Unit"
-                                                value={result.unit}
+                                            <select
+                                                id={`result_status_${index}`} // Unique id for each select
+                                                value={result.result_status}
                                                 onChange={(e) =>
                                                     handleChange(
                                                         index,
-                                                        "unit",
-                                                        e.target.value
+                                                        "result_status",
+                                                        e.target.value,
+                                                    )
+                                                }
+                                                className="block w-full mt-1 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                                            >
+                                                <option value="Negative">
+                                                    Negative
+                                                </option>
+                                                <option value="Positive">
+                                                    Positive
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-gray-700 font-medium mb-1">
+                                                Result
+                                            </label>
+                                            <input
+                                                type="text"
+                                                placeholder="Enter Result"
+                                                value={result.results}
+                                                onChange={(e) =>
+                                                    handleChange(
+                                                        index,
+                                                        "results",
+                                                        e.target.value,
                                                     )
                                                 }
                                                 className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
                                             />
                                         </div>
-                                    )}
 
-                                {result.investigation !==
-                                    "Human Leukocyte Antigen B 27 (HLA B27) Qualitative" &&
-                                    result.result_status === "Positive" && (
+                                        {result.investigation !==
+                                            "Human Leukocyte Antigen B 27 (HLA B27) Qualitative" &&
+                                            result.result_status ===
+                                                "Negative" && (
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Unit
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Enter Unit"
+                                                        value={result.unit}
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "unit",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
+                                                    />
+                                                </div>
+                                            )}
+
+                                        {result.investigation !==
+                                            "Human Leukocyte Antigen B 27 (HLA B27) Qualitative" &&
+                                            result.result_status ===
+                                                "Positive" && (
+                                                <div>
+                                                    <label className="block text-gray-700 font-medium mb-1">
+                                                        Result Copies
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Result Copies"
+                                                        value={
+                                                            result.result_copies
+                                                        }
+                                                        onChange={(e) =>
+                                                            handleChange(
+                                                                index,
+                                                                "result_copies",
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
+                                                    />
+                                                </div>
+                                            )}
+
                                         <div>
                                             <label className="block text-gray-700 font-medium mb-1">
-                                                Result Copies
+                                                Report Date
                                             </label>
-                                            <input
-                                                type="text"
-                                                placeholder="Result Copies"
-                                                value={result.result_copies}
-                                                onChange={(e) =>
-                                                    handleChange(
+                                            <CustomDatePicker
+                                                selectedDate={
+                                                    result.report_date
+                                                        ? new Date(
+                                                              result.report_date,
+                                                          )
+                                                        : new Date()
+                                                }
+                                                handleDateChange={(date) =>
+                                                    handleReportDateChange(
                                                         index,
-                                                        "result_copies",
-                                                        e.target.value
+                                                        date,
                                                     )
                                                 }
-                                                className="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-blue-500"
                                             />
                                         </div>
-                                    )}
-
-                                <div>
-                                    <label className="block text-gray-700 font-medium mb-1">
-                                        Report Date
-                                    </label>
-                                    <CustomDatePicker
-                                        selectedDate={
-                                            result.report_date
-                                                ? new Date(result.report_date)
-                                                : new Date()
-                                        }
-                                        handleDateChange={(date) =>
-                                            handleReportDateChange(index, date)
-                                        }
-                                    />
-                                </div>
-                               </>
+                                    </>
                                 )}
                             </div>
 
@@ -380,7 +557,11 @@ const CreateMolecularResult = ({ auth, tests, molecularReg }) => {
                                         placeholder="Enter Remarks"
                                         value={result.remarks}
                                         onChange={(e) =>
-                                            handleChange(index, "remarks", e.target.value)
+                                            handleChange(
+                                                index,
+                                                "remarks",
+                                                e.target.value,
+                                            )
                                         }
                                         className="w-full px-4 py-2 border rounded-md"
                                         rows="3"
@@ -395,7 +576,11 @@ const CreateMolecularResult = ({ auth, tests, molecularReg }) => {
                                         placeholder="Enter Comments"
                                         value={result.comments}
                                         onChange={(e) =>
-                                            handleChange(index, "comments", e.target.value)
+                                            handleChange(
+                                                index,
+                                                "comments",
+                                                e.target.value,
+                                            )
                                         }
                                         className="w-full px-4 py-2 border rounded-md"
                                         rows="3"

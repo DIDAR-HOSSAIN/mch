@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('patient_id', 20);
             $table->unsignedBigInteger('test_id')->nullable();
             $table->enum('result_status', ['Negative', 'Positive']);
-            $table->enum('specimen', ['Whole Blood', 'Plasma', 'Serum', 'Cervical Swab', 'EDTA Whole Blood']);
+            $table->enum('specimen', ['Whole Blood', 'Plasma', 'Serum', 'Cervical Swab', 'EDTA Whole Blood', 'Nasopharyngeal Swab']);
             $table->string('investigation');
             $table->string('pathogen_name_dengue')->nullable();
             $table->string('pathogen_name_chikungunya')->nullable();
@@ -26,6 +26,12 @@ return new class extends Migration
             $table->enum('dengue_result', ['Detected', 'Not Detected']);
             $table->enum('chikungunya_result', ['Detected', 'Not Detected']);
             $table->enum('zika_result', ['Detected', 'Not Detected']);
+            $table->string('pathogen_name_measles_morbilivirus')->nullable();
+            $table->string('pathogen_name_mumps_virus')->nullable();
+            $table->string('pathogen_name_rubella_virus')->nullable();
+            $table->enum('measles_morbilivirus_result', ['Detected', 'Not Detected']);
+            $table->enum('mumps_virus_result', ['Detected', 'Not Detected']);
+            $table->enum('rubella_virus_result', ['Detected', 'Not Detected']);
             $table->string('results')->nullable();
             $table->string('unit')->nullable();
             $table->string('result_copies')->nullable();
